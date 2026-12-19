@@ -251,7 +251,7 @@ export const ThreeProductStage: React.FC<ThreeProductStageProps> = ({
 }) => {
   return (
     <Canvas
-      dpr={[1, 2]}
+      dpr={[1, 1.5]}
       camera={{ position: [0, 0.15, 5.6], fov: 44 }}
       gl={{ antialias: true, alpha: true }}
       className="w-full h-full"
@@ -283,4 +283,4 @@ export const ThreeProductStage: React.FC<ThreeProductStageProps> = ({
   );
 };
 
-HERO_3D_MODELS.forEach((m) => useGLTF.preload(m.url));
+export default ThreeProductStage;

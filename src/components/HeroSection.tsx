@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   motion,
   useScroll,
@@ -8,8 +8,43 @@ import {
 } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { ThreeProductStage, HERO_3D_MODELS } from './ThreeProductStage';
 import { COMPANY_INFO } from '../data/brandData';
+
+const ThreeProductStage = lazy(() =>
+  import('./ThreeProductStage').then((m) => ({ default: m.ThreeProductStage }))
+);
+
+interface HeroSpotlightSpec {
+  id: string;
+  title: string;
+  category: string;
+  tagline: string;
+  range: [number, number, number, number];
+}
+
+const HERO_SPOTLIGHTS: HeroSpotlightSpec[] = [
+  {
+    id: 'charger',
+    title: '67W GaN Fast Charger',
+    category: 'Mobile Accessories',
+    tagline: 'PD Fast Charging · Multi-Device Compatible · Compact & Safe',
+    range: [0.10, 0.24, 0.34, 0.46],
+  },
+  {
+    id: 'backpack',
+    title: 'Commuter Laptop Pack',
+    category: 'Bags & Travel',
+    tagline: 'Padded Tech Bay · Smart Pocket Organization · Custom Branding Ready',
+    range: [0.40, 0.54, 0.64, 0.76],
+  },
+  {
+    id: 'mousepad',
+    title: 'Workspace Desk Pad',
+    category: 'IT Peripherals',
+    tagline: 'Reversible Vegan Leather · 68.6 × 45 cm · Water Resistant',
+    range: [0.70, 0.82, 0.91, 1.0],
+  },
+];
 
 interface HeroSectionProps {
   onOpenQuote: (defaultCategory?: string) => void;
@@ -35,14 +70,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
     return smoothProgress.on('change', (latest) => {
       scrollProgressRef.current = latest;
 
-      const idx = HERO_3D_MODELS.findIndex(
+      const idx = HERO_SPOTLIGHTS.findIndex(
         (m) => latest >= m.range[0] + 0.04 && latest <= m.range[3] - 0.04
       );
       setActiveModelIndex(idx === -1 ? null : idx);
     });
   }, [smoothProgress]);
 
-  // BluePocket Global logo starts DEAD CENTER (0vh) and moves DOWN to bottom (37vh) after first scroll, staying there
+  // BluePocket Global logo starts DEAD CENTER (0vh) and moves DOWN to bottom (36vh) after first scroll, staying there
   const logoY = useTransform(smoothProgress, [0, 0.14, 1], ['0vh', '36vh', '36vh']);
   const logoScale = useTransform(smoothProgress, [0, 0.14, 1], [1, 0.72, 0.72]);
 
@@ -50,7 +85,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
   const introExtrasOpacity = useTransform(smoothProgress, [0, 0.08], [1, 0]);
 
   const activeSpec =
-    activeModelIndex !== null ? HERO_3D_MODELS[activeModelIndex] : null;
+    activeModelIndex !== null ? HERO_SPOTLIGHTS[activeModelIndex] : null;
 
   return (
     <section
@@ -69,9 +104,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
           className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-gradient-to-br from-[#2B9DF4]/15 via-[#175DC8]/10 to-transparent blur-3xl"
         />
 
-        {/* Full-Viewport 3D GLB Product Stage */}
+        {/* Full-Viewport 3D GLB Product Stage (lazy-loaded so hero text & logo paint instantly) */}
         <div className="absolute inset-0 z-10 pointer-events-none">
-          <ThreeProductStage scrollProgressRef={scrollProgressRef} />
+          <Suspense fallback={null}>
+            <ThreeProductStage scrollProgressRef={scrollProgressRef} />
+          </Suspense>
         </div>
 
         {/* BluePocket Global Logo: Starts Dead Center -> Moves Down & Stays at Bottom */}
