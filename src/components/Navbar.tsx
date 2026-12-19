@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { label: 'Products', href: '#products' },
   { label: 'Workspace', href: '#workspace' },
   { label: 'OEM Solutions', href: '#oem' },
-  { label: 'About', href: '#about' },
+  { label: 'Pricing', href: '#pricing' },
   { label: 'Contact', href: '#contact' },
 ];
 

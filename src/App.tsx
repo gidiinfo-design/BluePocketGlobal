@@ -5,6 +5,7 @@ import { HeroSection } from './components/HeroSection';
 import { ProductsSection } from './components/ProductsSection';
 import { WorkspaceShowcase } from './components/WorkspaceShowcase';
 import { OemSection } from './components/OemSection';
+import { PricingSection } from './components/PricingSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { QuoteModal } from './components/QuoteModal';
@@ -35,6 +36,7 @@ export const App: React.FC = () => {
           <ProductsSection onOpenQuote={handleOpenQuote} />
           <WorkspaceShowcase onOpenQuote={handleOpenQuote} />
           <OemSection onOpenQuote={handleOpenQuote} />
+          <PricingSection onOpenQuote={handleOpenQuote} />
           <ContactSection />
         </main>
 
