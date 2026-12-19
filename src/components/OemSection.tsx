@@ -80,20 +80,20 @@ export const OemSection: React.FC<OemSectionProps> = ({ onOpenQuote }) => {
                   </span>
                 </div>
 
-                {/* Vegan Leather Swatch */}
-                <div className="relative h-56 rounded-2xl bg-gradient-to-br from-[#B56936] via-[#9D5627] to-[#7A3F19] p-4 shadow-inner overflow-hidden flex items-center justify-center">
-                  <div className="w-full h-full rounded-xl border-2 border-dashed border-[#E8BA92]/55 flex flex-col items-center justify-center px-6 text-center">
+                {/* Vegan Leather Mousepad Swatch */}
+                <div className="relative h-56 rounded-2xl bg-gradient-to-br from-[#B56936] via-[#9D5627] to-[#7A3F19] p-4 shadow-inner overflow-hidden">
+                  <div className="w-full h-full rounded-xl border-2 border-dashed border-[#E8BA92]/55 flex flex-col items-end justify-end p-4 sm:p-5 text-right">
                     <span
-                      className="font-display font-extrabold text-2xl sm:text-3xl tracking-[0.14em] uppercase text-[#5A2D10] select-none"
+                      className="font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase text-[#4D240B] select-none"
                       style={{
                         textShadow:
-                          '0 1px 0 rgba(255, 224, 194, 0.35), 0 -1px 1px rgba(45, 20, 5, 0.65)',
+                          '0 1px 0 rgba(255, 224, 194, 0.3), 0 -1px 1px rgba(45, 20, 5, 0.65)',
                       }}
                     >
                       {customBrand.trim() || 'YOUR BRAND'}
                     </span>
-                    <span className="mt-2 text-[11px] font-bold uppercase tracking-[0.25em] text-white/70">
-                      Precision Debossed Finish
+                    <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#4D240B]/75">
+                      Debossed Finish
                     </span>
                   </div>
                 </div>
