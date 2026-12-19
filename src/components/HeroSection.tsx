@@ -64,9 +64,9 @@ const CHOREOGRAPHY_PRODUCTS: ChoreographyProduct[] = [
     tagline: 'Padded Tech Bay · Smart Pocket Organization · Custom Branding Ready',
     image: '/assets/products/backpack.jpg',
     alt: 'BluePocket Global structured navy commuter backpack',
-    cornerX: '-34vw',
-    cornerY: '25vh',
-    exitX: '40vw',
+    cornerX: '34vw',
+    cornerY: '22vh',
+    exitX: '-40vw',
     exitY: '-24vh',
     range: [0.70, 0.80, 0.89, 0.98],
   },
@@ -210,31 +210,31 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
           className="pointer-events-none absolute w-[560px] h-[560px] rounded-full bg-gradient-to-br from-[#2B9DF4]/15 via-[#175DC8]/10 to-transparent blur-3xl"
         />
 
-        {/* Opening BluePocket Global Centerpiece */}
+        {/* Opening BluePocket Global Brand Block (Bottom-Left Corner) */}
         <motion.div
           style={{
             opacity: heroBrandOpacity,
             scale: heroBrandScale,
             y: heroBrandY,
           }}
-          className="relative z-20 max-w-2xl mx-auto px-6 text-center flex flex-col items-center"
+          className="absolute bottom-14 sm:bottom-16 left-5 sm:left-10 lg:left-14 z-20 max-w-lg text-left flex flex-col items-start"
         >
-          <div className="mb-5">
-            <BrandLogo layout="stacked" theme="light" showTagline />
+          <div className="mb-3">
+            <BrandLogo layout="horizontal" theme="light" showTagline />
           </div>
 
-          <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-[52px] leading-[1.12] tracking-tight text-[#12243D]">
+          <h1 className="font-display font-bold text-2xl sm:text-4xl lg:text-[42px] leading-[1.12] tracking-tight text-[#12243D]">
             {COMPANY_INFO.heroHeadline}
           </h1>
 
-          <p className="mt-3 font-display font-semibold text-xs sm:text-sm tracking-wide text-[#175DC8]">
+          <p className="mt-2 font-display font-semibold text-xs sm:text-sm tracking-wide text-[#175DC8]">
             {COMPANY_INFO.heroSubline}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="mt-5 flex flex-wrap items-center gap-3">
             <a
               href="#products"
-              className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#175DC8] text-white font-display font-semibold text-sm shadow-[0_10px_28px_rgba(23,93,200,0.3)] hover:bg-[#11479B] transition-all"
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#175DC8] text-white font-display font-semibold text-xs sm:text-sm shadow-[0_10px_28px_rgba(23,93,200,0.3)] hover:bg-[#11479B] transition-all"
             >
               <span>Explore Products</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -242,13 +242,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
             <button
               type="button"
               onClick={() => onOpenQuote()}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#12243D] border border-[#12243D]/15 font-display font-semibold text-sm hover:border-[#175DC8]/40 hover:bg-[#EDF4FF]/60 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#12243D] border border-[#12243D]/15 font-display font-semibold text-xs sm:text-sm hover:border-[#175DC8]/40 hover:bg-[#EDF4FF]/60 transition-all cursor-pointer"
             >
               <span>Request a Quote</span>
             </button>
           </div>
 
-          <div className="mt-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#12243D]/55 animate-bounce">
+          <div className="mt-5 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#12243D]/55 animate-bounce">
             <ChevronDown className="w-4 h-4 text-[#175DC8]" />
             <span>Scroll to preview products</span>
           </div>
@@ -266,8 +266,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote }) => {
           ))}
         </div>
 
-        {/* Bottom Scroll Choreography Indicator */}
-        <div className="absolute bottom-6 inset-x-0 z-30 flex justify-center pointer-events-none">
+        {/* Bottom-Right Scroll Choreography Indicator */}
+        <div className="absolute bottom-5 right-5 sm:right-8 z-30 pointer-events-none">
           <div className="pointer-events-auto inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md border border-[#175DC8]/15 shadow-sm text-[11px] font-bold text-[#12243D]/70">
             <span>01 · 67W GaN</span>
             <span className="text-[#175DC8]/40">•</span>
