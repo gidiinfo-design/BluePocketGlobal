@@ -142,8 +142,16 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({ onOpenQuote })
                 </div>
               </div>
 
-              {/* Specs & Use Cases Card */}
-              <div className="lg:col-span-5 bg-white rounded-2xl p-6 shadow-[0_12px_36px_rgba(18,36,61,0.06)] border border-[#175DC8]/10 space-y-6">
+              {/* Product Photo, Specs & Use Cases Card */}
+              <div className="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-[0_12px_36px_rgba(18,36,61,0.06)] border border-[#175DC8]/10 space-y-5">
+                <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#EDF4FF] border border-[#175DC8]/10">
+                  <img
+                    src={activeProduct.image}
+                    alt={activeProduct.imageAlt}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
                 {activeProduct.specs && (
                   <div>
                     <h4 className="text-xs font-bold uppercase tracking-widest text-[#12243D]/50 mb-3">
@@ -206,9 +214,16 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({ onOpenQuote })
                     : 'bg-white border-[#12243D]/10 hover:border-[#175DC8]/40 hover:shadow-md'
                 }`}
               >
-                <div className="flex items-center justify-between mb-3">
+                <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#EDF4FF] mb-4 border border-[#175DC8]/10">
+                  <img
+                    src={line.image}
+                    alt={line.imageAlt}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex items-center justify-between mb-2">
                   <span
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors ${
                       isActive
                         ? 'bg-[#175DC8] text-white'
                         : 'bg-[#EDF4FF] text-[#175DC8] group-hover:bg-[#175DC8] group-hover:text-white'

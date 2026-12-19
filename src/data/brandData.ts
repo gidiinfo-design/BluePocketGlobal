@@ -8,6 +8,8 @@ export interface ProductLine {
   specs?: { label: string; value: string }[];
   useCases: string[];
   badge: string;
+  image: string;
+  imageAlt: string;
 }
 
 export const COMPANY_INFO = {
@@ -55,6 +57,8 @@ export const PRODUCT_LINES: ProductLine[] = [
     ],
     useCases: ['Daily Commute', 'Business Travel', 'Multi-Device Desks'],
     badge: '67W GaN Series',
+    image: '/assets/products/gan-charger.jpg',
+    imageAlt: 'BluePocket Global 67W GaN Fast Charger and retail packaging',
   },
   {
     id: 'it-peripherals',
@@ -76,6 +80,8 @@ export const PRODUCT_LINES: ProductLine[] = [
     ],
     useCases: ['Professional Offices', 'Home Workspaces', 'Gaming & Creative Setups'],
     badge: 'Workspace Collection',
+    image: '/assets/products/desk-mat.jpg',
+    imageAlt: 'BluePocket Global navy vegan leather desk mat on a workspace desk',
   },
   {
     id: 'bags-travel',
@@ -97,6 +103,8 @@ export const PRODUCT_LINES: ProductLine[] = [
     ],
     useCases: ['Corporate Commute', 'Air Travel', 'Onboarding Kits'],
     badge: 'Everyday Carry',
+    image: '/assets/products/backpack.jpg',
+    imageAlt: 'BluePocket Global structured navy commuter backpack',
   },
   {
     id: 'corporate-gifting',
@@ -118,6 +126,8 @@ export const PRODUCT_LINES: ProductLine[] = [
     ],
     useCases: ['Employee Onboarding', 'Client Appreciation', 'Conferences & Events'],
     badge: 'Bespoke Kits',
+    image: '/assets/products/essentials-bundle.jpg',
+    imageAlt: 'BluePocket Global corporate gifting bundle with backpack, desk mat, headphones, and charger',
   },
   {
     id: 'home-essentials',
@@ -139,6 +149,8 @@ export const PRODUCT_LINES: ProductLine[] = [
     ],
     useCases: ['Modern Kitchens', 'Living Spaces', 'Housewarming Gifts'],
     badge: 'Home & Living',
+    image: '/assets/products/essentials-bundle.jpg',
+    imageAlt: 'BluePocket Global everyday essentials product collection',
   },
   {
     id: 'oem-private-label',
@@ -160,6 +172,8 @@ export const PRODUCT_LINES: ProductLine[] = [
     ],
     useCases: ['D2C Brands', 'Enterprise Procurement', 'Retail Chains'],
     badge: 'B2B Partner',
+    image: '/assets/products/desk-mat.jpg',
+    imageAlt: 'Custom-branded BluePocket Global vegan leather desk mat for OEM and private label',
   },
 ];
 
