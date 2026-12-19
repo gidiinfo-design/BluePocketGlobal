@@ -62,8 +62,8 @@ export const HERO_3D_MODELS: ProductModelSpec[] = [
     targetSize: 3.05,
     // Match 68.6 x 45 cm (1.52:1) desk pad proportions
     aspectScale: [1.52, 1.4, 1.0],
-    // Tilt +0.92 rad on X so the textured +Y top surface faces the camera cleanly
-    baseTilt: [0.92, 0.14, 0],
+    // Flip -Y textured surface to face up and toward the +Z camera
+    baseTilt: [-(Math.PI - 0.92), 0.14, 0],
     // Rich Saddle Brown vegan leather tint
     colorTint: '#A45B2A',
   },
@@ -153,15 +153,15 @@ const NormalizedGlbModel: React.FC<NormalizedGlbProps> = ({
     let posX = restX;
     let posY = restY;
     let posZ = -0.5;
-    let scale = 0.74;
+    let scale = 0.42;
     let spinAmt = 0;
 
     if (p <= enterStart) {
-      // Resting in corner at opening
+      // Small & neat in corner at opening
       posX = restX;
       posY = restY;
       posZ = -0.5;
-      scale = 0.74;
+      scale = 0.42;
       spinAmt = 0;
     } else if (p < centerIn) {
       // Gliding in along a curved arc from corner to center
@@ -169,16 +169,16 @@ const NormalizedGlbModel: React.FC<NormalizedGlbProps> = ({
       const arcLift = Math.sin(t * Math.PI) * 0.8;
       posX = THREE.MathUtils.lerp(restX, 0, t);
       posY = THREE.MathUtils.lerp(restY, 0.25, t) + arcLift * 0.35;
-      posZ = THREE.MathUtils.lerp(-0.5, 1.15, t);
-      scale = THREE.MathUtils.lerp(0.74, 1.38, t);
+      posZ = THREE.MathUtils.lerp(-0.5, 1.0, t);
+      scale = THREE.MathUtils.lerp(0.42, 1.08, t);
       spinAmt = t * 1.5;
     } else if (p <= centerOut) {
-      // In center spotlight — continuous multi-axis tumble
+      // In center spotlight — smooth diagonal spin
       const t = (p - centerIn) / Math.max(0.001, centerOut - centerIn);
       posX = 0;
       posY = 0.25;
-      posZ = 1.15;
-      scale = 1.38;
+      posZ = 1.0;
+      scale = 1.08;
       spinAmt = 1.5 + t * 1.2;
     } else if (p < exitEnd) {
       // Gliding out along a curved arc
@@ -186,8 +186,8 @@ const NormalizedGlbModel: React.FC<NormalizedGlbProps> = ({
       const arcDrop = Math.sin(t * Math.PI) * 0.7;
       posX = THREE.MathUtils.lerp(0, exitX, t);
       posY = THREE.MathUtils.lerp(0.25, exitY, t) - arcDrop * 0.3;
-      posZ = THREE.MathUtils.lerp(1.15, -1.6, t);
-      scale = THREE.MathUtils.lerp(1.38, 0.45, t);
+      posZ = THREE.MathUtils.lerp(1.0, -1.6, t);
+      scale = THREE.MathUtils.lerp(1.08, 0.35, t);
       spinAmt = 2.7 + t * 1.2;
     } else {
       // Off-screen after exit
@@ -198,18 +198,14 @@ const NormalizedGlbModel: React.FC<NormalizedGlbProps> = ({
       spinAmt = 3.9;
     }
 
-    // Multi-axis haywire tumble at the same smooth scroll speed
-    const targetRotX =
-      spec.baseTilt[0] +
-      (spinAmt === 0 ? 0 : Math.sin(spinAmt * 1.7) * 0.95 + spinAmt * 0.65);
+    // Smooth diagonal spin across X/Y/Z axes
+    const targetRotX = spec.baseTilt[0] + spinAmt * 0.85;
     const targetRotY =
       spec.baseTilt[1] +
       (spinAmt === 0
         ? Math.sin(performance.now() * 0.001 + spec.cornerNorm[0]) * 0.14
         : spinAmt * Math.PI);
-    const targetRotZ =
-      spec.baseTilt[2] +
-      (spinAmt === 0 ? 0 : Math.cos(spinAmt * 1.3) * 0.75 + spinAmt * 0.45);
+    const targetRotZ = spec.baseTilt[2] + spinAmt * 0.55;
 
     const damp = 1 - Math.exp(-10 * delta);
     groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, posX, damp);
@@ -236,7 +232,7 @@ const NormalizedGlbModel: React.FC<NormalizedGlbProps> = ({
   });
 
   return (
-    <group ref={groupRef} scale={0.74}>
+    <group ref={groupRef} scale={0.42}>
       <Float speed={1.6} rotationIntensity={0.08} floatIntensity={0.22}>
         <group ref={spinGroupRef}>
           <primitive object={normalizedScene} />
