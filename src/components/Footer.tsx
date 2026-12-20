@@ -35,16 +35,11 @@ export const Footer: React.FC = () => {
 
           <div className="lg:col-span-4 space-y-3">
             <h3 className="font-display font-bold text-xs uppercase tracking-[0.2em] text-[#2B9DF4]">
-              Headquarters &amp; Contact
+              Contact
             </h3>
             <div className="space-y-2 text-sm text-[#EDF4FF]/75">
               <p className="font-semibold text-white">
                 {COMPANY_INFO.founder.name} — {COMPANY_INFO.founder.role}
-              </p>
-              <p>
-                {COMPANY_INFO.contact.addressLine1}
-                <br />
-                {COMPANY_INFO.contact.addressLine2}
               </p>
               <p>
                 <a

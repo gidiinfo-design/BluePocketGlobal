@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Phone, Mail, Globe, MapPin, Send, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, Globe, Send, CheckCircle2 } from 'lucide-react';
 import { COMPANY_INFO, PRODUCT_LINES } from '../data/brandData';
 
 export const ContactSection: React.FC = () => {
@@ -124,22 +124,6 @@ export const ContactSection: React.FC = () => {
                   </span>
                 </div>
               </a>
-
-              <div className="flex items-start gap-3.5 p-3 rounded-2xl bg-[#EDF4FF]/60">
-                <span className="w-10 h-10 rounded-xl bg-[#12243D] text-white flex items-center justify-center shrink-0">
-                  <MapPin className="w-4 h-4" />
-                </span>
-                <div>
-                  <span className="block text-[11px] font-bold uppercase tracking-wider text-[#12243D]/55">
-                    Office Address
-                  </span>
-                  <span className="text-sm font-semibold text-[#12243D] leading-snug block mt-0.5">
-                    {COMPANY_INFO.contact.addressLine1}
-                    <br />
-                    {COMPANY_INFO.contact.addressLine2}
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
 

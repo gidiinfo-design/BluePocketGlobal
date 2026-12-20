@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, MapPin, Award, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Award, Sparkles } from 'lucide-react';
 import { COMPANY_INFO, OEM_STAGES } from '../data/brandData';
 
 interface OemSectionProps {
@@ -157,7 +157,7 @@ export const OemSection: React.FC<OemSectionProps> = ({ onOpenQuote }) => {
               </p>
             </div>
 
-            <div className="lg:col-span-4 bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/15 space-y-4">
+            <div className="lg:col-span-4 bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/15 space-y-3">
               <div>
                 <div className="text-xs font-bold uppercase tracking-widest text-[#2B9DF4]">
                   Leadership
@@ -169,13 +169,8 @@ export const OemSection: React.FC<OemSectionProps> = ({ onOpenQuote }) => {
                   {COMPANY_INFO.founder.role}
                 </div>
               </div>
-              <div className="pt-3 border-t border-white/15 flex items-start gap-2.5 text-sm text-[#EDF4FF]/85">
-                <MapPin className="w-4 h-4 text-[#2B9DF4] shrink-0 mt-0.5" />
-                <span>
-                  {COMPANY_INFO.contact.addressLine1}
-                  <br />
-                  {COMPANY_INFO.contact.addressLine2}
-                </span>
+              <div className="pt-3 border-t border-white/15 text-sm text-[#EDF4FF]/85">
+                {COMPANY_INFO.name}
               </div>
             </div>
           </motion.div>

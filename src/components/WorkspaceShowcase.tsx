@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Pause, Droplets, Sparkles, Maximize2, ArrowRight } from 'lucide-react';
 
@@ -13,30 +13,10 @@ const WORKSPACE_SIZES = [
 ];
 
 export const WorkspaceShowcase: React.FC<WorkspaceShowcaseProps> = ({ onOpenQuote }) => {
-  const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
   const [comparePercent, setComparePercent] = useState(55);
   const [selectedSize, setSelectedSize] = useState(0);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoadVideo(true);
-          if (videoRef.current && videoRef.current.paused) {
-            videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
-          }
-        }
-      },
-      { rootMargin: '300px 0px' }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   const togglePlayback = () => {
     if (!videoRef.current) return;
@@ -51,7 +31,6 @@ export const WorkspaceShowcase: React.FC<WorkspaceShowcaseProps> = ({ onOpenQuot
 
   return (
     <section
-      ref={sectionRef}
       id="workspace"
       className="py-20 sm:py-28 bg-[#12243D] text-white relative overflow-hidden"
     >
@@ -105,11 +84,14 @@ export const WorkspaceShowcase: React.FC<WorkspaceShowcaseProps> = ({ onOpenQuot
             <div className="relative aspect-video bg-black">
               <video
                 ref={videoRef}
-                src={shouldLoadVideo ? '/assets/bluepocket-workspace-reel.mp4' : undefined}
-                preload="none"
+                src="/assets/bluepocket-workspace-reel.mp4"
+                autoPlay
                 muted
                 loop
                 playsInline
+                preload="metadata"
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
                 aria-label="BluePocket Global Workspace Collection product showcase video"
                 className="w-full h-full object-cover"
               />
